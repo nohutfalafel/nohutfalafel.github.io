@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rezervasyon · Nohut Falafel Serdivan</title>
+<link rel="icon" href="/qr-menu/assets/nohut-logo.webp"><link rel="stylesheet" href="/qr-menu/fonts.css"><link rel="stylesheet" href="/qr-menu/menu.css">
+<style>
+body{background:#f6f2e7;color:#152c23;margin:0}#booking{width:min(94%,760px);margin:0 auto 48px}#booking *{box-sizing:border-box}#booking h2,#booking h3{font-family:'Bree Serif',Georgia,serif;color:#123e30;font-weight:400;margin:0 0 10px}#booking h2{font-size:30px}#booking h3{font-size:22px}#booking p{margin:8px 0 16px;line-height:1.35}#booking section,#booking details{border:1px solid #e4dcc7;border-radius:21px;background:#fbf9f3;box-shadow:0 7px 22px #59492513;margin:14px 0;padding:clamp(14px,3vw,25px)}
+#booking input,#booking select,#booking textarea,#booking button,#booking a{font:inherit;color:#123e30;padding:10px 12px;border-radius:13px;border:1px solid #d7d1bd;background:#fffef8;min-height:44px;min-width:0;max-width:100%}
+#booking input,#booking select,#booking textarea{display:block;margin:5px 0 12px;width:100%;font-size:17px}
+#booking label{font-size:16px;font-weight:600;min-width:0}#booking .fields{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:10px}#booking .bar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}#booking .cta,#booking [aria-pressed=true]{background:#123e30;color:#fffdf5;border-color:#123e30}#booking .cta{display:block;text-align:center;font-weight:600;font-size:19px;width:100%;margin:10px 0}#booking .note{font-size:16px;color:#555c4b}#booking .map{position:relative;background:#f5efdf;border:1px solid #e0d6bd;border-radius:18px;aspect-ratio:1.36;margin-bottom:12px;overflow:hidden}
+#booking .map:before{position:absolute;content:"";top:33.3%;height:3px;width:100%;background:linear-gradient(to right,#b8a988 17.4%,transparent 17.4% 32.6%,#b8a988 32.6%)}#booking .map span{position:absolute;left:19%;top:27%;font-size:12px;font-weight:700;letter-spacing:1px}#booking .map button{position:absolute;min-height:40px;min-width:39px;font-weight:600;border:2px solid #a58336;padding:0;transition:all .3s;font-size:17px}
+#booking .map button:before,#booking .map button:after{position:absolute;content:"";background:#ceae65;width:10px;height:10px;border-radius:50%;top:calc(50% - 5px);left:-14px}#booking .map button:after{left:auto;right:-14px}#booking .map .long:before,#booking .map .long:after{left:22%;top:-14px;box-shadow:22vw 0 #ceae65}#booking .map .long:after{top:auto;bottom:-14px}#booking .map .side:before,#booking .map .side:after{top:-14px;left:40%}#booking .map .side:after{top:auto;bottom:-14px}#booking .map .long:before,#booking .map .long:after{box-shadow:min(22vw,170px) 0 #ceae65}
+#booking summary{cursor:pointer;font:21px 'Bree Serif',serif;color:#123e30}#booking [hidden]{display:none!important}#booking .dish{display:flex;align-items:center;gap:12px;border-top:1px solid #e5ddca;padding:6px 0}#booking .dish input{width:66px;margin:0 0 0 auto}#booking .dish img{width:58px;height:58px;object-fit:contain}#booking #review{white-space:pre-line;overflow-wrap:anywhere}#booking a{text-decoration:none}#booking .bar img{width:54px}#booking .notice{color:#963b23}
+@media(max-width:480px){#booking .fields{grid-template-columns:1fr 1fr}#booking .fields label:first-child{grid-column:span 2}#booking .map{aspect-ratio:1.02}#booking .map button{font-size:15px}#booking .map span{left:18%}#booking .map .long:before,#booking .map .long:after{box-shadow:19vw 0 #ceae65}}@media(prefers-reduced-motion:reduce){#booking .map button{transition:none}}
+</style></head><body>
+<svg width="0" height="0" class="svg-defs"><symbol id="leaves" viewBox="0 0 80 46"><path d="M39 41 14 8m18 25C15 35 8 20 8 7c18 5 27 13 24 26Zm8 6L68 9M46 32C42 14 56 7 73 5c-1 18-11 31-27 27Zm0 0 20-3M25 28l-3-12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+<header class="hero"><div class="hero-copy"><svg class="hero-leaves" aria-hidden="true" viewBox="0 0 80 46"><use href="#leaves"/></svg><h1>Nohut Falafel</h1><div class="tagline">DOĞAL LEZZETLER</div><p class="hero-description">Serdivan · Sakarya</p></div></header>
+<main id="booking"><div class="bar"><img src="/qr-menu/assets/nohut-logo.webp" alt="Nohut Falafel"><a href="/qr-menu/?lang=tr&amp;category=plate" target="_blank" rel="noopener">Menüyü incele</a></div>
+<section><h2>Rezervasyon</h2><p>Tercihlerinizi hazırlayın, ardından bizi arayın. Rezervasyonunuz telefonda onaylandığında kesinleşir.</p>
+<div class="fields"><label>Tarih<input type="date" id="day"></label><label>Saat<select id="hour"></select></label><label>Kişi sayısı<input type="number" min="1" step="1" value="2" id="party"></label></div><p id="warning" role="status" class="notice"></p><p class="note">Salı–Pazar 11.00–21.00 · Pazartesi kapalı</p>
+<h3>Masa tercihi</h3><p class="note">Bir veya birkaç masa seçebilirsiniz. Planda canlı doluluk gösterilmez.</p>
+<div class="map" id="room"><span>KAPI</span></div><div class="bar"><strong id="choice" aria-live="polite"></strong><button id="clear">Seçimi sil</button></div>
+<label id="together" hidden><input style="display:inline;width:20px;min-height:20px;vertical-align:middle" type="checkbox" id="join"> Mümkünse masaları yan yana istiyorum.</label></section>
+<details><summary>Ön sipariş tercihi · İsteğe bağlı</summary><p>Ürünleri ve güncel fiyatları telefonda teyit edin. Ödeme restoranda yapılır.</p><input id="find" type="search" placeholder="Ürün ara" aria-label="Ürün ara"><div id="products"></div></details>
+<section><h3>Arama özeti</h3><p id="review" aria-live="polite"></p><p class="note">Adınızı, soyadınızı ve telefon numaranızı görüşmede paylaşın. Bu sayfa tercihlerinizi restorana otomatik olarak göndermez.</p>
+<button id="copy">Özeti kopyala</button><a class="cta" href="tel:+905413843314">Rezervasyon için ara · 0541 384 33 14</a></section></main>
+<script>
+const by=id=>document.getElementById(id), chosen=new Set(), foods=["Vegan Dürüm","Falafel Dürüm","Patates Dürüm","Nohut Özel Dürüm","Patatesli Patlıcanlı Falafel Dürüm","Patatesli Falafel Dürüm","Falafel Porsiyon","Vegan Özel Tabağı","Nohut Özel Tabağı","Beyrut Tabağı","Bakla Tabağı","Yoğurtlu Bakla Tabağı","Tereyağlı Fatte","Patlıcanlı Fatte","Tereyağında Kuruyemişli Fatte","Kavurmalı Fatte","Sade Humus","Kuruyemişli Humus","Pancarlı Humus","Mütebbel","Babagannuş","Muhammara","Karışık Meze Tabağı","1 Adet Falafel","İçli Köfte (1 Adet)","Kibbe (3 Adet)","Kıymalı Sembusek (4 Adet)","Ispanaklı Sembusek (4 Adet)","Peynirli Sembusek (4 Adet)","Sarma (6 Adet)","Patates Kızartması","Patlıcan Kızartması","Falafel Salatası","Tabbule","Fettuş","Layali Lübnan","Şambali Tatlısı","Tahinli Muhallebi","Büyük Ayran","Küçük Ayran","Niğde Gazozu","Çamlıca Gazoz","Beypazarı Maden Suyu","Beypazarı Mandalina Aromalı Maden Suyu","Şişe Cola Turka","Kutu Cola Turka","Doğanay Acılı Şalgam","Doğanay Acısız Şalgam","Didi Limon Aromalı Soğuk Çay","Didi Çilek Aromalı Soğuk Çay","Didi Şeftali Aromalı Soğuk Çay","Sarıyer Portakal Aromalı Gazoz","Sarıyer Mandalina Aromalı Gazoz","Su","Çay"], photos={"Kavurmalı Fatte":"assets/platter-cutouts/kavurmali-fatte-20261027.webp","Nohut Özel Tabağı":"assets/platter-cutouts/nohut-1-kibbe-2-sembusek-20261029.webp","Şambali Tatlısı":"assets/dessert-cutouts/sambali-one-almond.webp","Tahinli Muhallebi":"assets/dessert-cutouts/tahinli-muhallebi.webp","Layali Lübnan":"assets/dessert-cutouts/lubnan-geceleri-top.webp","1 Adet Falafel":"assets/side-cutouts/falafel-1-adet-20261114.webp","Kıymalı Sembusek (4 Adet)":"assets/side-cutouts/sides.webp","Nohut Özel Dürüm":"assets/wrap-cutouts/wraps-transparent.webp","Falafel Dürüm":"assets/wrap-cutouts/wraps-transparent.webp","Patatesli Patlıcanlı Falafel Dürüm":"assets/wrap-cutouts/wraps-transparent.webp","Tereyağlı Fatte":"assets/platter-cutouts/fatte-pair-20261028.webp","Patates Dürüm":"assets/wrap-cutouts/wraps-transparent.webp","Vegan Özel Tabağı":"assets/platter-cutouts/vegan-2-sembusek-20261029.webp","Beyrut Tabağı":"assets/platter-cutouts/beyrut-2-kiymali-sembusek.webp","Kuruyemişli Humus":"assets/meze-cutouts/kuruyemisli-humus.webp","Peynirli Sembusek (4 Adet)":"assets/side-cutouts/cheese-sembusek.webp","Falafel Porsiyon":"assets/platter-cutouts/falafel-porsiyon.webp","Bakla Tabağı":"assets/platter-cutouts/bakla-no-yogurt-20261029.webp","Yoğurtlu Bakla Tabağı":"assets/platter-cutouts/bakla.webp","Patlıcanlı Fatte":"assets/platter-cutouts/fatte-selected-three-20261028.webp","Tereyağında Kuruyemişli Fatte":"assets/platter-cutouts/fatte-pair-20261028.webp","Patatesli Falafel Dürüm":"assets/wrap-cutouts/wraps-transparent.webp","Ispanaklı Sembusek (4 Adet)":"assets/side-cutouts/sides.webp","Patates Kızartması":"assets/side-cutouts/sides.webp","Sade Humus":"assets/meze-cutouts/sade-humus-top.webp","Babagannuş":"assets/meze-cutouts/babagannus-updated.webp","Mütebbel":"assets/meze-cutouts/mutebbel.webp","Pancarlı Humus":"assets/meze-cutouts/pancarli-humus.webp","Muhammara":"assets/meze-cutouts/muhammara.webp","Tabbule":"assets/salad-cutouts/salads.webp","Fettuş":"assets/salad-cutouts/salads.webp","Falafel Salatası":"assets/salad-cutouts/salads.webp","Doğanay Acılı Şalgam":"assets/drinks/doganay-spicy.webp","Doğanay Acısız Şalgam":"assets/drinks/doganay-mild.webp","Küçük Ayran":"assets/drinks/eker-small.webp"};
+const timeTR=()=>new Date(Date.now()+10800000).toISOString(),today=timeTR().slice(0,10);
+const day=by('day'),hour=by('hour'),party=by('party');
+day.min=today;day.value=today;
+if(timeTR().slice(11,16)>='20:30')day.valueAsNumber+=86400000;
+if(day.valueAsDate.getUTCDay()===1)day.valueAsNumber+=86400000;
+for(let i=22;i<42;i++){const t=Math.floor(i/2)+(i%2?':30':':00');hour.add(new Option(t,t))}
+hour.value='18:00';
+if(day.value===today)hour.value=Array.from(hour.options).find(o=>o.value>timeTR().slice(11,16))?.value||'18:00';
+const rows=[];
+function update(){
+ const list=[...chosen].sort().join(' + '),v=list?'Masa '+list:'Masa tercihi yok';
+ by('choice').textContent=v;by('together').hidden=chosen.size<2;
+ if(chosen.size<2)by('join').checked=false;
+ const invalid=!day.value||day.value+'T'+hour.value<=timeTR().slice(0,16)||!party.value||!party.validity.valid;
+ const closed=day.valueAsDate?.getUTCDay()===1;
+ by('warning').textContent=closed?'Pazartesi kapalıyız. Başka bir gün seçin.':invalid?'Gelecek bir saat ve geçerli kişi sayısı seçin.':'';
+ by('copy').disabled=invalid||closed;
+ by('review').textContent=[invalid||closed?'Tarih ve kişi sayısını kontrol edin.':day.value.split('-').reverse().join('.')+' · '+hour.value+' · '+party.value+' kişi',v+(by('join').checked?' · Yan yana rica ediyoruz.':''),...rows.filter(r=>r.q.valueAsNumber>0).map(r=>r.q.value+' × '+r.n)].join('\n')
+}
+for(const [i,[x,y,w,h]] of [[.456,.13,.143,.135],[.255,.165,.13,.113],[.265,.424,.343,.174],[.261,.71,.346,.178],[.032,.676,.076,.148]].entries()){
+ const b=document.createElement('button'),n=i+1;
+ b.textContent=n===5?'M5':'Masa '+n;b.className=n===5?'side':n>2?'long':'';
+ Object.assign(b.style,{left:x/.68*100+'%',top:y*100+'%',width:w/.68*100+'%',height:h*100+'%'});
+ b.setAttribute('aria-label','Masa '+n);b.setAttribute('aria-pressed','false');
+ b.onclick=()=>{if(chosen.has(n))chosen.delete(n);else chosen.add(n);b.setAttribute('aria-pressed',chosen.has(n));update()};
+ by('room').append(b)
+}
+by('clear').onclick=()=>{chosen.clear();by('room').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));update()};
+for(const n of foods){
+ const label=document.createElement('label'),q=document.createElement('input');label.className='dish';
+ if(photos[n]){const img=new Image();img.src='/qr-menu/'+photos[n];img.loading='lazy';img.alt='';label.append(img)}
+ Object.assign(q,{type:'number',min:0,max:99,value:0});q.onchange=()=>{q.value=Math.min(99,Math.max(0,Math.floor(+q.value||0)));update()};
+ label.append(n,q);by('products').append(label);rows.push({n,q,label})
+}
+by('find').oninput=e=>rows.forEach(r=>r.label.hidden=!r.n.toLocaleLowerCase('tr').includes(e.target.value.toLocaleLowerCase('tr')));
+by('copy').onclick=async()=>{try{await navigator.clipboard.writeText(by('review').textContent);by('copy').textContent='Kopyalandı';setTimeout(()=>by('copy').textContent='Özeti kopyala',1800)}catch{const range=document.createRange();range.selectNodeContents(by('review'));getSelection().removeAllRanges();getSelection().addRange(range)}};
+document.addEventListener('input',update);update()
+</script></body></html>
