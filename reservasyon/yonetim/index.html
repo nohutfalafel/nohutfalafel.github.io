@@ -36,11 +36,16 @@ async function refresh(){
  title.textContent=r.id.slice(0,8).toUpperCase()+' · '+({confirmed:'Onaylandı',pending:'Onay bekliyor',cancelled:'İptal edildi',declined:'Reddedildi'})[r.state];
  p.textContent=[new Date(r.starts_at).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul'}),r.full_name+' · '+r.party+' kişi · Masa '+r.seats.join(' + ')+(r.together?' · Yan yana':''),...r.food.map(x=>x.qty+' × '+x.name),r.pos_reference||''].join('\n');
  phone.href='tel:'+r.phone;phone.textContent=r.phone;box.append(title,p,phone);
- for(const action of r.state==='pending'?['confirmed','declined']:r.state==='confirmed'?['cancelled']:[]){
- const b=document.createElement('button');b.textContent={confirmed:'Telefon ile onayla',declined:'Reddet',cancelled:'İptal et'}[action];
+ if(r.proposal){
+ const d=r.proposal,info=document.createElement('p');info.style.cssText='background:#f5ebcd;padding:14px;border-radius:10px';
+ info.textContent=d.kind==='cancel'?'Müşteri iptal talep etti.':'Değişiklik talebi\n'+new Date(d.slot).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul'})+' · '+d.party+' kişi · Masa '+d.tables.join(' + ')+(d.join?' · Yan yana':'')+'\n'+(d.food.map(x=>x.qty+' × '+x.name).join('\n')||'Ön sipariş yok');
+ box.append(info);
+ }
+ for(const action of r.proposal?['accept','reject']:r.state==='pending'?['confirmed','declined']:r.state==='confirmed'?['cancelled']:[]){
+ const b=document.createElement('button');b.textContent={accept:r.proposal?.kind==='cancel'?'İptali onayla':'Değişikliği onayla',reject:'Talebi reddet',confirmed:'Telefon ile onayla',declined:'Reddet',cancelled:'İptal et'}[action];
  b.onclick=async()=>{let reference;if(action==='confirmed'){reference=prompt('Telefonla onay aldıysanız Windows kayıt referansını girin.');if(!reference?.trim())return}
- if(!confirm(title.textContent+' · '+b.textContent+'?'))return;
- try{await inbox({action,id:r.id,reference});await refresh()}catch(e){fail(e)}};
+ if(action==='accept'&&!confirm('Müşteri ile görüştünüz ve Windows kaydını kontrol ettiniz mi?'))return;if(!confirm(title.textContent+' · '+b.textContent+'?'))return;
+ try{await inbox({action,id:r.id,reference,revision:r.revision});await refresh()}catch(e){fail(e)}};
  box.append(b)}
  el('cards').append(box)
  }}

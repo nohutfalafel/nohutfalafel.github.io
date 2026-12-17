@@ -76,9 +76,11 @@ body{background:#f6f2e7;color:#152c23;margin:0}#booking{width:min(94%,760px);mar
 #booking .policy{font-size:15px}#booking #next{margin:0}}
 @media(max-width:370px){#booking .settings .fields{grid-template-columns:1fr 1fr}#booking .fields label:first-child{grid-column:span 2}}
 @media(prefers-reduced-motion:reduce){#booking .map button{transition:none}}
-#booking [hidden]{display:none!important}#booking #loading:not(:empty){padding:10px 0;font-size:16px}#booking #room button{padding:0}#booking #room .small{font-size:clamp(13px,1.4vw,17px)}#booking .map button[aria-pressed=true]:disabled{background:#dedbd2;color:#554e41}#booking .map button[aria-pressed=true]:not(:disabled){background:#123e30;color:#fff}#booking #room .side{min-width:36px}#booking #room .long{max-height:100px}#booking input[type=date]{min-width:0}#booking .fields label{min-width:0}#booking .steps button{cursor:pointer}#booking .note{line-height:1.35}#booking .cta{text-decoration:none}#booking button{font-family:inherit}#booking .map button i{pointer-events:none}</style></head><body>
-<header class="mast"><div><img src="/qr-menu/assets/nohut-logo.webp" alt=""><strong>Nohut Falafel</strong><a href="tel:+905413843314">Bizi ara</a></div></header>
-<main id="booking"><div class="topline"><h2>Rezervasyon</h2><div class="steps"><button>Masa seçimi</button><button>Ön sipariş</button><button>Özet</button></div>
+#booking [hidden]{display:none!important}#booking #loading:not(:empty){padding:10px 0;font-size:16px}#booking #room button{padding:0}#booking #room .small{font-size:clamp(13px,1.4vw,17px)}#booking .map button[aria-pressed=true]:disabled{background:#dedbd2;color:#554e41}#booking .map button[aria-pressed=true]:not(:disabled){background:#123e30;color:#fff}#booking #room .side{min-width:36px}#booking #room .long{max-height:100px}#booking input[type=date]{min-width:0}#booking .fields label{min-width:0}#booking .steps button{cursor:pointer}#booking .note{line-height:1.35}#booking .cta{text-decoration:none}#booking button{font-family:inherit}#booking .map button i{pointer-events:none}#booking #lookupBox{max-width:520px;margin:24px auto}#booking #number{letter-spacing:.08em}#booking #state{margin-top:16px;font-size:24px}#booking #pending:not(:empty){border-left:4px solid #a58336;background:#f4ecd7;padding:14px;margin:14px 0;white-space:pre-line}#lines,#info{white-space:pre-line}#booking #cancelRequest,#message{color:#943f32}#booking #actions{border-block:1px solid #ded6be;padding:16px 0}#booking #feedback:not(:empty){position:sticky;bottom:6px;background:#fff0ea;padding:14px;z-index:2}#booking #lookupBox a{display:inline-block}#booking #result .bar{gap:8px}.mast #manage{font-size:16px;padding:9px 12px}@media(max-width:390px){.mast strong{font-size:21px}.mast>div{gap:6px}.mast #manage{font-size:15px}}</style></head><body>
+<header class="mast"><div><img src="/qr-menu/assets/nohut-logo.webp" alt=""><strong>Nohut Falafel</strong><a href="#bul" id="manage">Rezervasyonum</a></div></header>
+<main id="booking"><section id="lookupBox" hidden><h2>Rezervasyonumu bul</h2>
+<form id="lookup"><label>Rezervasyon numarası<input id="ref" maxlength="8" minlength="8" required autocapitalize="characters" autocomplete="off"></label><label>Rezervasyonda kullanılan telefon<input id="verify" required type="tel" placeholder="05xx xxx xx xx" autocomplete="tel"></label><button class="cta">Rezervasyonu göster</button></form>
+<a href="/reservasyon/">Yeni rezervasyon</a></section><button id="return" hidden>Düzenlemeden vazgeç</button><div class="topline"><h2>Rezervasyon</h2><div class="steps"><button>Masa seçimi</button><button>Ön sipariş</button><button>Özet</button></div>
 </div><section id="choose"><div class="settings"><h3>Rezervasyon bilgileri</h3><div class="fields"><label>Tarih<input type="date" id="day"></label><label>Saat<select id="hour"></select></label><label>Kişi sayısı<input type="number" min="1" max="99" step="1" value="2" id="party"></label></div><p id="warning" role="status" class="notice"></p><p class="note hours">Salı–Pazar 11.00–21.00 · Pazartesi kapalı</p><div class="bar selection"><strong id="choice" aria-live="polite"></strong><button id="clear">Seçimi sil</button></div>
 <label id="together" hidden><input style="display:inline;width:20px;min-height:20px;vertical-align:middle" type="checkbox" id="join"> Mümkünse masaları yan yana istiyorum.</label><p class="note policy">Talebiniz restoranın telefon onayıyla kesinleşir.</p><button class="cta" id="next">Devam et</button></div>
 <div class="plan"><div class="bar"><h3>Masa seçimi</h3><div class="legend"><span><i></i>Seçilebilir</span><span><i></i>Seçili</span><span><i></i>Rezerve</span></div></div>
@@ -87,7 +89,10 @@ body{background:#f6f2e7;color:#152c23;margin:0}#booking{width:min(94%,760px);mar
 <input type="search" id="find" placeholder="Ürün ara" aria-label="Ürün ara"><div class="categories" id="cats"></div><div id="products"></div><div class="bottom"><button class="cta" id="finish">Özete geç</button></div></section>
 <section hidden id="summary"><h3>Rezervasyon tercihleriniz</h3><p id="review" aria-live="polite"></p><form id="request"><label>Ad soyad<input id="guest" maxlength="90" required autocomplete="name"></label><label>Telefon<input id="phone" type="tel" placeholder="05xx xxx xx xx" autocomplete="tel" required></label><p class="note">Nohut Falafel, iletişim bilgilerinizi ve seçimlerinizi rezervasyon talebinizi değerlendirmek ve size ulaşmak için kullanır. Talep Supabase altyapısında işlenir. Bilgi, düzeltme veya silme talebi için 0541 384 33 14 üzerinden iletişime geçin.</p><p>Bu adımda ödeme alınmaz. Restoran onayı olmadan masa ayrılmaz.</p><button class="cta" id="send">Rezervasyon talebi gönder</button></form>
 <button id="copy">Özeti kopyala</button></section><p id="feedback" role="alert"></p>
-<section id="result" hidden><h2 id="state"></h2><p id="info"></p><p>Durumu takip etmek için bu özel bağlantıyı saklayın. Değişiklik veya iptal için bizi arayın.</p><button id="check">Durumu yenile</button> <a href="/reservasyon/">Yeni talep</a></section></main>
+<section id="result" hidden><div class="bar"><strong id="number"></strong><button id="copyRef">Numarayı kopyala</button></div><h2 id="state"></h2><p id="info"></p><h3>Ön siparişlerim</h3><p id="lines"></p><div id="pending" role="status"></div>
+<div id="actions"><label id="verifyLabel">İşlem için kayıtlı telefon numaranız<input id="verifyEdit" type="tel" autocomplete="tel" placeholder="05xx xxx xx xx"></label>
+<button id="add" class="cta">Ön sipariş ekle / düzenle</button><div class="bar"><button id="modify">Rezervasyonu düzenle</button><button id="cancelRequest">İptal talep et</button></div></div>
+<p id="message" role="alert"></p><div class="bar"><button id="check">Durumu yenile</button><a href="/reservasyon/">Yeni rezervasyon</a></div></section></main>
 <script>
 const by=id=>document.getElementById(id), chosen=new Set(), foods=[{"cat":"wrap","name":"Vegan Dürüm","price":140,"image":"assets/wrap-cutouts/vegan-transparent.webp"},{"cat":"wrap","name":"Falafel Dürüm","price":140,"image":"assets/wrap-cutouts/wraps-transparent.webp"},{"cat":"wrap","name":"Patates Dürüm","price":135,"image":"assets/wrap-cutouts/wraps-transparent.webp"},{"cat":"wrap","name":"Nohut Özel Dürüm","price":185,"image":"assets/wrap-cutouts/wraps-transparent.webp"},{"cat":"wrap","name":"Patatesli Patlıcanlı Falafel Dürüm","price":195,"image":"assets/wrap-cutouts/wraps-transparent.webp"},{"cat":"wrap","name":"Patatesli Falafel Dürüm","price":185,"image":"assets/wrap-cutouts/wraps-transparent.webp"},{"cat":"plate","name":"Falafel Porsiyon","price":200,"image":"assets/platter-cutouts/falafel-porsiyon.webp"},{"cat":"plate","name":"Vegan Özel Tabağı","price":320,"image":"assets/platter-cutouts/vegan-2-sembusek-20261029.webp"},{"cat":"plate","name":"Nohut Özel Tabağı","price":350,"image":"assets/platter-cutouts/nohut-1-kibbe-2-sembusek-20261029.webp"},{"cat":"plate","name":"Beyrut Tabağı","price":300,"image":"assets/platter-cutouts/beyrut-2-kiymali-sembusek.webp"},{"cat":"plate","name":"Bakla Tabağı","price":160,"image":"assets/platter-cutouts/bakla-no-yogurt-20261029.webp"},{"cat":"plate","name":"Yoğurtlu Bakla Tabağı","price":180,"image":"assets/platter-cutouts/bakla.webp"},{"cat":"fatte","name":"Tereyağlı Fatte","price":250,"image":"assets/platter-cutouts/fatte-pair-20261028.webp"},{"cat":"fatte","name":"Patlıcanlı Fatte","price":260,"image":"assets/platter-cutouts/fatte-selected-three-20261028.webp"},{"cat":"fatte","name":"Tereyağında Kuruyemişli Fatte","price":280,"image":"assets/platter-cutouts/fatte-pair-20261028.webp"},{"cat":"fatte","name":"Kavurmalı Fatte","price":330,"image":"assets/platter-cutouts/kavurmali-fatte-20261027.webp"},{"cat":"meze","name":"Sade Humus","price":160,"image":"assets/meze-cutouts/sade-humus-top.webp"},{"cat":"meze","name":"Kuruyemişli Humus","price":250,"image":"assets/meze-cutouts/kuruyemisli-humus.webp"},{"cat":"meze","name":"Pancarlı Humus","price":180,"image":"assets/meze-cutouts/pancarli-humus.webp"},{"cat":"meze","name":"Mütebbel","price":160,"image":"assets/meze-cutouts/mutebbel.webp"},{"cat":"meze","name":"Babagannuş","price":170,"image":"assets/meze-cutouts/babagannus-updated.webp"},{"cat":"meze","name":"Muhammara","price":160,"image":"assets/meze-cutouts/muhammara.webp"},{"cat":"meze","name":"Karışık Meze Tabağı","price":200,"image":"assets/meze-cutouts/karisik-meze-tabagi-20261114.webp"},{"cat":"side","name":"1 Adet Falafel","price":15,"image":"assets/side-cutouts/falafel-1-adet-20261114.webp"},{"cat":"side","name":"İçli Köfte (1 Adet)","price":110,"image":""},{"cat":"side","name":"Kibbe (3 Adet)","price":330,"image":"assets/products/kibbe-6003492c.jpg"},{"cat":"side","name":"Kıymalı Sembusek (4 Adet)","price":250,"image":"assets/side-cutouts/sides.webp"},{"cat":"side","name":"Ispanaklı Sembusek (4 Adet)","price":180,"image":"assets/side-cutouts/sides.webp"},{"cat":"side","name":"Peynirli Sembusek (4 Adet)","price":190,"image":"assets/side-cutouts/cheese-sembusek.webp"},{"cat":"side","name":"Sarma (6 Adet)","price":180,"image":"assets/products/tgo-9295403_1738157981309.jpg"},{"cat":"side","name":"Patates Kızartması","price":150,"image":"assets/side-cutouts/sides.webp"},{"cat":"side","name":"Patlıcan Kızartması","price":150,"image":""},{"cat":"salad","name":"Falafel Salatası","price":200,"image":"assets/salad-cutouts/salads.webp"},{"cat":"salad","name":"Tabbule","price":165,"image":"assets/salad-cutouts/salads.webp"},{"cat":"salad","name":"Fettuş","price":185,"image":"assets/salad-cutouts/salads.webp"},{"cat":"dessert","name":"Layali Lübnan","price":150,"image":"assets/dessert-cutouts/lubnan-geceleri-poster-bowl.webp"},{"cat":"dessert","name":"Şambali Tatlısı","price":70,"image":"assets/dessert-cutouts/sambali-one-almond.webp"},{"cat":"dessert","name":"Tahinli Muhallebi","price":90,"image":"assets/dessert-cutouts/tahinli-muhallebi.webp"},{"cat":"drink","name":"Büyük Ayran","price":40,"image":"assets/drinks/eker-large.png"},{"cat":"drink","name":"Küçük Ayran","price":25,"image":"assets/drinks/eker-small.webp"},{"cat":"drink","name":"Niğde Gazozu","price":45,"image":"assets/drinks/nigde.jpg"},{"cat":"drink","name":"Çamlıca Gazoz","price":45,"image":"assets/drinks/camlica.jpg"},{"cat":"drink","name":"Beypazarı Maden Suyu","price":35,"image":"assets/drinks/beypazari-plain.png"},{"cat":"drink","name":"Beypazarı Mandalina Aromalı Maden Suyu","price":35,"image":"assets/drinks/beypazari-mandarin.png"},{"cat":"drink","name":"Şişe Cola Turka","price":35,"image":"assets/drinks/cola-bottle.jpg"},{"cat":"drink","name":"Kutu Cola Turka","price":45,"image":"assets/drinks/cola-can.jpg"},{"cat":"drink","name":"Doğanay Acılı Şalgam","price":40,"image":"assets/drinks/doganay-spicy.webp"},{"cat":"drink","name":"Doğanay Acısız Şalgam","price":40,"image":"assets/drinks/doganay-mild.webp"},{"cat":"drink","name":"Didi Limon Aromalı Soğuk Çay","price":45,"image":"assets/drinks/didi-lemon.jpg"},{"cat":"drink","name":"Didi Çilek Aromalı Soğuk Çay","price":45,"image":"assets/drinks/didi-strawberry.jpg"},{"cat":"drink","name":"Didi Şeftali Aromalı Soğuk Çay","price":45,"image":"assets/drinks/didi-peach.jpg"},{"cat":"drink","name":"Sarıyer Portakal Aromalı Gazoz","price":45,"image":"assets/drinks/sariyer-orange.jpg"},{"cat":"drink","name":"Sarıyer Mandalina Aromalı Gazoz","price":45,"image":"assets/drinks/sariyer-mandarin.jpg"},{"cat":"drink","name":"Su","price":15,"image":"assets/drinks/water.jpg"},{"cat":"drink","name":"Çay","price":15,"image":"assets/drinks/tea.webp"}];
 const timeTR=()=>new Date(Date.now()+10800000).toISOString(),today=timeTR().slice(0,10);
@@ -145,7 +150,7 @@ for(const item of foods){
  img.src='/qr-menu/'+(item.image&&!/(sides|salads|wraps-transparent)\.webp/.test(item.image)?item.image:'assets/nohut-logo.webp');
  img.onerror=()=>{img.onerror=null;img.src='/qr-menu/assets/nohut-logo.webp'};
  const name=document.createElement('strong'),price=document.createElement('b');name.textContent=item.name;price.textContent=item.price+' TL';title.append(name,price);
- const row={...item,label,qty:0};rows.push(row);q.textContent='0';
+ const row={...item,label,q,qty:0};rows.push(row);q.textContent='0';
  for(const sign of [-1,1]){
  const b=document.createElement('button');b.textContent=sign<0?'−':'+';b.setAttribute('aria-label',item.name+(sign<0?' azalt':' ekle'));
  b.onclick=()=>{row.qty=Math.max(0,Math.min(99,row.qty+sign));q.textContent=row.qty;update()};
@@ -165,11 +170,11 @@ by('next').onclick=()=>step(1);by('finish').onclick=()=>step(2);
 by('copy').onclick=async()=>{try{await navigator.clipboard.writeText(by('review').textContent);by('copy').textContent='Kopyalandı';setTimeout(()=>by('copy').textContent='Özeti kopyala',1800)}catch{const range=document.createRange();range.selectNodeContents(by('review'));getSelection().removeAllRanges();getSelection().addRange(range)}};
 document.addEventListener('input',update);update();
 const endpoint='https://bccwdutmrkptupiwbnwf.supabase.co/functions/v1/reservation-inbox';
-let token=location.hash.slice(1),seq=0,waiting=false;
+let token=location.hash.slice(1),seq=0,waiting=false,editing=false,record=null,verifiedPhone='';
 async function api(data){
  const ctrl=new AbortController(),delay=setTimeout(()=>ctrl.abort(),12000);const res=await fetch(endpoint,{signal:ctrl.signal,method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).finally(()=>clearTimeout(delay));
  const body=await res.json();
- if(!res.ok)throw Error(({conflict:'Masa doldu. Başka bir masa seçin.',limit:'Talep sınırına ulaşıldı. Lütfen restoranı arayın.',slot:'Tarih ve saati kontrol edin.',invalid:'Bilgileri kontrol edin veya bizi arayın.'})[body.error]||'Talep doğrulanamadı. Lütfen bizi arayın.');
+ if(!res.ok||body.error)throw Error(({lookup:'Rezervasyon numarası ve telefonu kontrol edin.',stale:'Kayıt değişti veya işlem süresi doldu. Durumu yenileyin.',conflict:'Masa doldu. Başka bir masa seçin.',limit:'Talep sınırına ulaşıldı. Lütfen restoranı arayın.',slot:'Tarih ve saati kontrol edin.',invalid:'Bilgileri kontrol edin veya bizi arayın.'})[body.error]||'Talep doğrulanamadı. Lütfen bizi arayın.');
  return body
 }
 function feedback(e){by('feedback').textContent=e.message||'Bağlantı kurulamadı.'}
@@ -182,7 +187,7 @@ async function checkSeats(){
  if(!day.value||!day.validity.valid||day.valueAsDate.getUTCDay()===1||key<=timeTR().slice(0,16)){
  fetching=false;by('loading').textContent='Başka bir tarih veya saat seçin.';update();return}
  try{
- const r=await api({action:'availability',slot:key});
+ const r=await api(editing?{...identity(),action:'editAvailability',slot:key}:{action:'availability',slot:key});
  if(id!==seq||key!==slot())return;
  if(!Array.isArray(r.busy))throw Error();
  verifiedSlot=key;let removed=false;
@@ -197,17 +202,30 @@ async function checkSeats(){
 by('retry').onclick=checkSeats;
 for(const field of [day,hour])field.onchange=checkSeats;
 function show(r){
+ record=r;editing=false;by('return').hidden=true;by('lookupBox').hidden=true;by('message').textContent='';
+ by('number').textContent='Rezervasyon No · '+r.reference;
+ by('lines').textContent=itemsText(r.food);
+ by('pending').textContent=r.proposal?(r.proposal.kind==='cancel'?'İptal talebiniz restoran onayı bekliyor.':'Değişiklik talebiniz onay bekliyor. Mevcut rezervasyonunuz korunuyor.\n'+details(r.proposal)+'\n'+itemsText(r.proposal.food)):({reject_cancel:'İptal talebi kabul edilmedi.',reject_edit:'Değişiklik talebi kabul edilmedi.',accept_edit:'Değişiklikler onaylandı.'}[r.decision]||'');
+ by('actions').hidden=!!r.proposal||!['pending','confirmed'].includes(r.state)||Date.parse(r.slot)<=Date.now();
+ by('verifyLabel').hidden=!!verifiedPhone;by('verifyEdit').value='';
+ document.querySelector('.topline').hidden=false;
  by('feedback').textContent='';
  document.querySelector('.steps').hidden=true;
  for(const key of ['choose','food','summary'])by(key).hidden=true;
  by('result').hidden=false;
  by('state').textContent=({pending:'Talebiniz alındı · Onay bekleniyor',confirmed:'Rezervasyon onaylandı',declined:'Talep kabul edilmedi',cancelled:'Rezervasyon iptal edildi'})[r.state];
- by('info').textContent=r.reference+' · '+new Date(r.slot).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul'})+' · '+r.party+' kişi · Masa '+r.tables.join(' + ');
+ by('info').textContent=details(r);
  by('result').scrollIntoView()
 }
 by('request').onsubmit=async e=>{
  e.preventDefault();if(waiting)return;update();
  if(!chosen.size||by('next').disabled){step(0);by('warning').textContent='Lütfen tarih, saat ve masa seçin.';return}
+ if(editing){
+ if(!confirm('Değişiklik talebiniz restoranın onayına gönderilsin mi?'))return;
+ waiting=true;by('send').disabled=true;
+ try{show(await api({...identity(),action:'edit',slot:slot(),party:+party.value,tables:[...chosen],join:by('join').checked,food:rows.filter(r=>r.qty).map(({name,qty})=>({name,qty}))}))}
+ catch(err){feedback(err)}finally{waiting=false;by('send').disabled=false}return
+ }
  let phone=by('phone').value.replace(/[() -]/g,'');
  if(/^0?5\d{9}$/.test(phone))phone='+90'+phone.slice(-10);
  if(!/^\+[1-9]\d{7,14}$/.test(phone)||by('guest').value.trim().split(/\s+/).length<2){feedback(Error('Ad, soyad ve geçerli telefon numarası girin.'));return}
@@ -215,9 +233,49 @@ by('request').onsubmit=async e=>{
  waiting=true;by('send').disabled=true;
  try{
  const r=await api({action:'create',slot:slot(),tables:[...chosen],party:+party.value,name:by('guest').value.trim(),phone,join:by('join').checked,food:rows.filter(r=>r.qty).map(({name,qty})=>({name,qty})),token});
- history.replaceState(null,'','#'+token);show(r)
+ verifiedPhone=phone;history.replaceState(null,'','#'+token);show(r)
  }catch(err){feedback(err);checkSeats()}finally{waiting=false;by('send').disabled=false}
 };
-by('check').onclick=()=>api({action:'status',token}).then(show).catch(feedback);
-if(/^[0-9a-f]{64}$/.test(token))by('check').onclick();else{token='';checkSeats()}
+function normalize(v){v=v.replace(/[() -]/g,'');return /^0?5\d{9}$/.test(v)?'+90'+v.slice(-10):v}
+function identity(){return {ref:record.reference,phone:verifiedPhone,revision:record.revision}}
+function details(r){return new Date(r.slot).toLocaleString('tr-TR',{dateStyle:'long',timeStyle:'short',timeZone:'Europe/Istanbul'})+' · '+r.party+' kişi · Masa '+r.tables.join(' + ')+(r.join?' · Yan yana':'')}
+function itemsText(items){return items?.length?items.map(x=>x.qty+' × '+x.name).join('\n'):'Ön sipariş yok.'}
+function lookupBox(){by('return').hidden=true;
+ by('feedback').textContent='';document.querySelector('.topline').hidden=true;
+ for(const id of ['choose','summary','food','result'])by(id).hidden=true;
+ by('lookupBox').hidden=false;by('ref').value=record?.reference||'';by('ref').focus()
+}
+by('manage').onclick=e=>{e.preventDefault();lookupBox()};
+by('lookup').onsubmit=async e=>{
+ e.preventDefault();const phone=normalize(by('verify').value);
+ try{const r=await api({action:'lookup',ref:by('ref').value.trim().toUpperCase(),phone});
+ token='';history.replaceState(null,'',location.pathname);verifiedPhone=phone;by('verify').value='';show(r)}catch(err){feedback(err)}
+};
+by('copyRef').onclick=async()=>{try{await navigator.clipboard.writeText(record.reference);by('message').textContent='Numara kopyalandı.'}catch{by('message').textContent=record.reference}};
+async function manageAction(kind){
+ const phone=verifiedPhone||normalize(by('verifyEdit').value);
+ by('message').textContent='';
+ try{
+ const r=await api({action:'lookup',ref:record.reference,phone});verifiedPhone=phone;
+ if(r.proposal||!['pending','confirmed'].includes(r.state)||r.revision!==record.revision){show(r);return}
+ record=r;
+ if(kind==='cancel'){
+ if(confirm('Restorana iptal talebi gönderilsin mi? Onaylanana kadar rezervasyonunuz korunur.'))show(await api({...identity(),action:'cancel'}));return
+ }
+ const local=new Date(Date.parse(r.slot)+10800000).toISOString();
+ day.value=local.slice(0,10);hour.value=local.slice(11,16);party.value=r.party;
+ chosen.clear();r.tables.forEach(n=>chosen.add(n));by('join').checked=r.join;
+ by('room').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',chosen.has(i+1)));
+ for(const row of rows){row.qty=r.food.find(x=>x.name===row.name)?.qty||0;row.q.textContent=row.qty}
+ by('find').value='';category='all';filter();
+ editing=true;by('result').hidden=true;document.querySelector('.steps').hidden=false;
+ for(const id of ['guest','phone']){by(id).required=false;by(id).parentElement.hidden=true}
+ by('send').textContent='Değişiklik talebi gönder';
+ by('return').hidden=false;step(0);await checkSeats();if(editing&&kind==='food')step(1)
+ }catch(e){by('message').textContent=e.message}
+}
+by('return').onclick=()=>{by('return').hidden=true;show(record)};
+by('modify').onclick=()=>manageAction('edit');by('add').onclick=()=>manageAction('food');by('cancelRequest').onclick=()=>manageAction('cancel');
+by('check').onclick=()=>api(token?{action:'status',token}:{action:'lookup',...identity()}).then(show).catch(feedback);
+if(/^[0-9a-f]{64}$/.test(token))by('check').onclick();else if(token==='bul'){token='';lookupBox()}else{token='';checkSeats()}
 </script></body></html>
