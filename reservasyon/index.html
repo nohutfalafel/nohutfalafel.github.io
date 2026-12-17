@@ -79,7 +79,7 @@ body{background:#f6f2e7;color:#152c23;margin:0}#booking{width:min(94%,760px);mar
 #booking [hidden]{display:none!important}#booking #loading:not(:empty){padding:10px 0;font-size:16px}#booking #room button{padding:0}#booking #room .small{font-size:clamp(13px,1.4vw,17px)}#booking .map button[aria-pressed=true]:disabled{background:#dedbd2;color:#554e41}#booking .map button[aria-pressed=true]:not(:disabled){background:#123e30;color:#fff}#booking #room .side{min-width:36px}#booking #room .long{max-height:100px}#booking input[type=date]{min-width:0}#booking .fields label{min-width:0}#booking .steps button{cursor:pointer}#booking .note{line-height:1.35}#booking .cta{text-decoration:none}#booking button{font-family:inherit}#booking .map button i{pointer-events:none}#booking #lookupBox{max-width:520px;margin:24px auto}#booking #number{letter-spacing:.08em}#booking #state{margin-top:16px;font-size:24px}#booking #pending:not(:empty){border-left:4px solid #a58336;background:#f4ecd7;padding:14px;margin:14px 0;white-space:pre-line}#lines,#info{white-space:pre-line}#booking #cancelRequest,#message{color:#943f32}#booking #actions{border-block:1px solid #ded6be;padding:16px 0}#booking #feedback:not(:empty){position:sticky;bottom:6px;background:#fff0ea;padding:14px;z-index:2}#booking #lookupBox a{display:inline-block}#booking #result .bar{gap:8px}.mast #manage{font-size:16px;padding:9px 12px}@media(max-width:390px){.mast strong{font-size:21px}.mast>div{gap:6px}.mast #manage{font-size:15px}}</style></head><body>
 <header class="mast"><div><img src="/qr-menu/assets/nohut-logo.webp" alt=""><strong>Nohut Falafel</strong><a href="#bul" id="manage">Rezervasyonum</a></div></header>
 <main id="booking"><section id="lookupBox" hidden><h2>Rezervasyonumu bul</h2>
-<form id="lookup"><label>Rezervasyon numarası<input id="ref" maxlength="8" minlength="8" required autocapitalize="characters" autocomplete="off"></label><label>Rezervasyonda kullanılan telefon<input id="verify" required type="tel" placeholder="05xx xxx xx xx" autocomplete="tel"></label><button class="cta">Rezervasyonu göster</button></form>
+<form id="lookup"><label>Rezervasyon numarası veya telefon numarası *<input id="ref" maxlength="24" required autocapitalize="characters" autocomplete="off" placeholder="8 haneli kod veya 05xx xxx xx xx"></label><button class="cta">Rezervasyonu bul</button></form><p class="note">Telefonla arama bu tarayıcıda açılmış rezervasyonlar için geçerlidir. Başka cihazda rezervasyon kodunu veya özel bağlantınızı kullanın.</p><div id="matches" aria-live="polite"></div>
 <a href="/reservasyon/">Yeni rezervasyon</a></section><button id="return" hidden>Düzenlemeden vazgeç</button><div class="topline"><h2>Rezervasyon</h2><div class="steps"><button>Masa seçimi</button><button>Ön sipariş</button><button>Özet</button></div>
 </div><section id="choose"><div class="settings"><h3>Rezervasyon bilgileri</h3><div class="fields"><label>Tarih<input type="date" id="day"></label><label>Saat<select id="hour"></select></label><label>Kişi sayısı<input type="number" min="1" max="99" step="1" value="2" id="party"></label></div><p id="warning" role="status" class="notice"></p><p class="note hours">Salı–Pazar 11.00–21.00 · Pazartesi kapalı</p><div class="bar selection"><strong id="choice" aria-live="polite"></strong><button id="clear">Seçimi sil</button></div>
 <label id="together" hidden><input style="display:inline;width:20px;min-height:20px;vertical-align:middle" type="checkbox" id="join"> Mümkünse masaları yan yana istiyorum.</label><p class="note policy">Talebiniz restoranın telefon onayıyla kesinleşir.</p><button class="cta" id="next">Devam et</button></div>
@@ -174,7 +174,7 @@ let token=location.hash.slice(1),seq=0,waiting=false,editing=false,record=null,v
 async function api(data){
  const ctrl=new AbortController(),delay=setTimeout(()=>ctrl.abort(),12000);const res=await fetch(endpoint,{signal:ctrl.signal,method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).finally(()=>clearTimeout(delay));
  const body=await res.json();
- if(!res.ok||body.error)throw Error(({lookup:'Rezervasyon numarası ve telefonu kontrol edin.',stale:'Kayıt değişti veya işlem süresi doldu. Durumu yenileyin.',conflict:'Masa doldu. Başka bir masa seçin.',limit:'Talep sınırına ulaşıldı. Lütfen restoranı arayın.',slot:'Tarih ve saati kontrol edin.',invalid:'Bilgileri kontrol edin veya bizi arayın.'})[body.error]||'Talep doğrulanamadı. Lütfen bizi arayın.');
+ if(!res.ok||body.error)throw Error(({lookup:'Girdiğiniz bilgiyi kontrol edin.',stale:'Kayıt değişti veya işlem süresi doldu. Durumu yenileyin.',conflict:'Masa doldu. Başka bir masa seçin.',limit:'Talep sınırına ulaşıldı. Lütfen restoranı arayın.',slot:'Tarih ve saati kontrol edin.',invalid:'Bilgileri kontrol edin veya bizi arayın.'})[body.error]||'Talep doğrulanamadı. Lütfen bizi arayın.');
  return body
 }
 function feedback(e){by('feedback').textContent=e.message||'Bağlantı kurulamadı.'}
@@ -202,7 +202,7 @@ async function checkSeats(){
 by('retry').onclick=checkSeats;
 for(const field of [day,hour])field.onchange=checkSeats;
 function show(r){
- record=r;editing=false;by('return').hidden=true;by('lookupBox').hidden=true;by('message').textContent='';
+ remember(r);record=r;editing=false;by('return').hidden=true;by('lookupBox').hidden=true;by('message').textContent='';
  by('number').textContent='Rezervasyon No · '+r.reference;
  by('lines').textContent=itemsText(r.food);
  by('pending').textContent=r.proposal?(r.proposal.kind==='cancel'?'İptal talebiniz restoran onayı bekliyor.':'Değişiklik talebiniz onay bekliyor. Mevcut rezervasyonunuz korunuyor.\n'+details(r.proposal)+'\n'+itemsText(r.proposal.food)):({reject_cancel:'İptal talebi kabul edilmedi.',reject_edit:'Değişiklik talebi kabul edilmedi.',accept_edit:'Değişiklikler onaylandı.'}[r.decision]||'');
@@ -243,13 +243,37 @@ function itemsText(items){return items?.length?items.map(x=>x.qty+' × '+x.name)
 function lookupBox(){by('return').hidden=true;
  by('feedback').textContent='';document.querySelector('.topline').hidden=true;
  for(const id of ['choose','summary','food','result'])by(id).hidden=true;
- by('lookupBox').hidden=false;by('ref').value=record?.reference||'';by('ref').focus()
+ by('lookupBox').hidden=false;by('matches').replaceChildren();by('ref').value='';by('ref').focus()
 }
 by('manage').onclick=e=>{e.preventDefault();lookupBox()};
+function recent(){
+ try{return JSON.parse(localStorage.getItem('nh-res-refs')||'[]').filter(x=>x.until>Date.now()&&/^[A-F0-9]{8}$/.test(x.ref)).slice(0,6)}catch{return []}
+}
+function remember(r){
+ try{localStorage.setItem('nh-res-refs',JSON.stringify([{ref:r.reference,until:Date.parse(r.slot)+86400000},...recent().filter(x=>x.ref!==r.reference)].slice(0,6)))}catch{}
+}
 by('lookup').onsubmit=async e=>{
- e.preventDefault();const phone=normalize(by('verify').value);
- try{const r=await api({action:'lookup',ref:by('ref').value.trim().toUpperCase(),phone});
- token='';history.replaceState(null,'',location.pathname);verifiedPhone=phone;by('verify').value='';show(r)}catch(err){feedback(err)}
+ e.preventDefault();const ref=by('ref').value.trim().toUpperCase(),phone=normalize(ref),box=by('matches');
+ box.replaceChildren();by('feedback').textContent='';const submit=e.target.querySelector('button');submit.disabled=true;
+ function openItem(r){token='';history.replaceState(null,'',location.pathname);verifiedPhone=phone;by('ref').value='';show(r)}
+ try{
+ if(/^[A-F0-9]{8}$/.test(ref)){
+ const r=await api({action:'referenceStatus',ref});
+ const heading=document.createElement('h3');heading.textContent=ref+' · '+({pending:'Onay bekleniyor',confirmed:'Onaylandı',declined:'Reddedildi',cancelled:'İptal edildi'})[r.state];
+ const field=document.createElement('input'),btn=document.createElement('button');field.type='tel';field.placeholder='Kayıtlı telefon numaranız';field.setAttribute('aria-label',field.placeholder);
+ btn.className='cta';btn.textContent='Detayları gör ve yönet';
+ btn.onclick=async()=>{try{const number=normalize(field.value);const details=await api({action:'lookup',ref,phone:number});verifiedPhone=number;token='';history.replaceState(null,'',location.pathname);field.value='';show(details)}catch(err){feedback(err)}};
+ box.append(heading,field,btn);return
+ }
+ if(!/^\+[1-9]\d{7,14}$/.test(phone))throw Error('Rezervasyon kodu veya telefon numarası girin.');
+ const found=[];
+ for(const saved of recent()){
+ try{found.push(await api({action:'lookup',ref:saved.ref,phone}))}catch(err){if(!err.message.includes('kontrol edin'))throw err}
+ }
+ if(!found.length)throw Error('Bu tarayıcıda eşleşme yok. Özel bağlantınızı veya rezervasyon kodunuzu kullanın.');
+ if(found.length===1){openItem(found[0]);return}
+ for(const r of found){const btn=document.createElement('button');btn.className='cta';btn.textContent=r.reference+' · '+details(r);btn.onclick=()=>openItem(r);box.append(btn)}
+ }catch(err){feedback(err)}finally{submit.disabled=false}
 };
 by('copyRef').onclick=async()=>{try{await navigator.clipboard.writeText(record.reference);by('message').textContent='Numara kopyalandı.'}catch{by('message').textContent=record.reference}};
 async function manageAction(kind){
