@@ -9,20 +9,45 @@ body{background:#f6f2e7;color:#152c23;margin:0}#booking{width:min(94%,760px);mar
 #booking .map button:before,#booking .map button:after{position:absolute;content:"";background:#ceae65;width:10px;height:10px;border-radius:50%;top:calc(50% - 5px);left:-14px}#booking .map button:after{left:auto;right:-14px}#booking .map .long:before,#booking .map .long:after{left:22%;top:-14px;box-shadow:22vw 0 #ceae65}#booking .map .long:after{top:auto;bottom:-14px}#booking .map .side:before,#booking .map .side:after{top:-14px;left:40%}#booking .map .side:after{top:auto;bottom:-14px}#booking .map .long:before,#booking .map .long:after{box-shadow:min(22vw,170px) 0 #ceae65}
 #booking summary{cursor:pointer;font:21px 'Bree Serif',serif;color:#123e30}#booking [hidden]{display:none!important}#booking .dish{display:flex;align-items:center;gap:12px;border-top:1px solid #e5ddca;padding:6px 0}#booking .dish input{width:66px;margin:0 0 0 auto}#booking .dish img{width:58px;height:58px;object-fit:contain}#booking #review{white-space:pre-line;overflow-wrap:anywhere}#booking a{text-decoration:none}#booking .bar img{width:54px}#booking .notice{color:#963b23}
 @media(max-width:480px){#booking .fields{grid-template-columns:1fr 1fr}#booking .fields label:first-child{grid-column:span 2}#booking .map{aspect-ratio:1.02}#booking .map button{font-size:15px}#booking .map span{left:18%}#booking .map .long:before,#booking .map .long:after{box-shadow:19vw 0 #ceae65}}@media(prefers-reduced-motion:reduce){#booking .map button{transition:none}}
-</style></head><body>
+#booking .steps{display:flex;justify-content:space-between;gap:6px;margin:14px 0}
+#booking .steps button{flex:1;border:0;border-bottom:3px solid #d6ceb8;border-radius:0;background:transparent;padding:7px 2px;font-weight:600;font-size:17px}
+#booking .steps [aria-current=step]{border-color:#a58336;color:#123e30}
+#booking .steps button:not([aria-current]){color:#6d6a5b}
+#booking .map .long{font-size:20px}#booking .map button{box-shadow:0 4px 8px #59492519}
+#booking .map button[aria-pressed=true]{border-color:#123e30}
+#booking .map button[aria-pressed=true]:after{background:#a58336}
+#booking .map.preview button[aria-pressed=true]:before,#booking .map.preview button[aria-pressed=true]:after{display:none}
+#booking .dish{display:grid;grid-template-columns:74px 1fr auto;gap:12px;padding:14px 0}
+#booking .dish img{height:74px;width:74px;object-fit:contain}
+#booking .dish strong{display:block;font:18px 'Bree Serif',serif}
+#booking .dish b{color:#805f1c}
+#booking .adjust{display:flex;align-items:center;gap:8px}
+#booking .adjust button{padding:0;width:36px;height:38px;min-height:38px;font-size:24px;border-radius:50%}
+#booking .adjust button:last-child{background:#123e30;color:white}
+#booking .adjust output{min-width:16px;text-align:center}
+#booking .categories{display:flex;gap:8px;overflow:auto;margin:8px 0 14px}
+#booking .categories button{flex:none;border-radius:24px}
+#booking .bottom{position:sticky;bottom:0;background:#fbf9f3;padding:10px 0 calc(8px + env(safe-area-inset-bottom));border-top:1px solid #ded7c6}
+#booking .bottom button{margin:0}
+#booking .cta:disabled{opacity:.55;cursor:default}
+#booking .bar{gap:6px}
+@media(max-width:500px){#booking .dish{grid-template-columns:58px 1fr auto;gap:7px}#booking .dish img{width:58px;height:58px}#booking .adjust{gap:4px}#booking .dish strong{font-size:16px}#booking .map button{min-height:34px}#booking .map .long{font-size:17px}}
+#booking .map button:disabled{background:#ddd8ce;border-color:#aaa295;color:#675750;text-decoration:line-through;cursor:not-allowed}#booking .map button:disabled:before,#booking .map button:disabled:after{background:#aaa295}#booking #feedback{color:#963b23}#booking #result{scroll-margin-top:12px}</style></head><body>
 <svg width="0" height="0" class="svg-defs"><symbol id="leaves" viewBox="0 0 80 46"><path d="M39 41 14 8m18 25C15 35 8 20 8 7c18 5 27 13 24 26Zm8 6L68 9M46 32C42 14 56 7 73 5c-1 18-11 31-27 27Zm0 0 20-3M25 28l-3-12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 <header class="hero"><div class="hero-copy"><svg class="hero-leaves" aria-hidden="true" viewBox="0 0 80 46"><use href="#leaves"/></svg><h1>Nohut Falafel</h1><div class="tagline">DOĞAL LEZZETLER</div><p class="hero-description">Serdivan · Sakarya</p></div></header>
-<main id="booking"><div class="bar"><img src="/qr-menu/assets/nohut-logo.webp" alt="Nohut Falafel"><a href="/qr-menu/?lang=tr&amp;category=plate" target="_blank" rel="noopener">Menüyü incele</a></div>
-<section><h2>Rezervasyon</h2><p>Tercihlerinizi hazırlayın, ardından bizi arayın. Rezervasyonunuz telefonda onaylandığında kesinleşir.</p>
-<div class="fields"><label>Tarih<input type="date" id="day"></label><label>Saat<select id="hour"></select></label><label>Kişi sayısı<input type="number" min="1" step="1" value="2" id="party"></label></div><p id="warning" role="status" class="notice"></p><p class="note">Salı–Pazar 11.00–21.00 · Pazartesi kapalı</p>
-<h3>Masa tercihi</h3><p class="note">Bir veya birkaç masa seçebilirsiniz. Planda canlı doluluk gösterilmez.</p>
+<main id="booking"><div class="bar"><h2>Rezervasyon</h2><a href="tel:+905413843314">Bizi ara</a></div>
+<div class="steps"><button>Masa seçimi</button><button>Ön sipariş</button><button>Özet</button></div>
+<section id="choose"><h3>Ne zaman gelmek istersiniz?</h3><div class="fields"><label>Tarih<input type="date" id="day"></label><label>Saat<select id="hour"></select></label><label>Kişi sayısı<input type="number" min="1" step="1" value="2" id="party"></label></div><p id="warning" role="status" class="notice"></p><p class="note">Salı–Pazar 11.00–21.00 · Pazartesi kapalı</p>
+<h3>Masa tercihi</h3><p class="note">Bir veya birkaç masa seçebilirsiniz. Çizili masalar bu saatte rezerve. Talebiniz restoranın telefon onayıyla kesinleşir.</p>
 <div class="map" id="room"><span>KAPI</span></div><div class="bar"><strong id="choice" aria-live="polite"></strong><button id="clear">Seçimi sil</button></div>
-<label id="together" hidden><input style="display:inline;width:20px;min-height:20px;vertical-align:middle" type="checkbox" id="join"> Mümkünse masaları yan yana istiyorum.</label></section>
-<details><summary>Ön sipariş tercihi · İsteğe bağlı</summary><p>Ürünleri ve güncel fiyatları telefonda teyit edin. Ödeme restoranda yapılır.</p><input id="find" type="search" placeholder="Ürün ara" aria-label="Ürün ara"><div id="products"></div></details>
-<section><h3>Arama özeti</h3><p id="review" aria-live="polite"></p><p class="note">Adınızı, soyadınızı ve telefon numaranızı görüşmede paylaşın. Bu sayfa tercihlerinizi restorana otomatik olarak göndermez.</p>
-<button id="copy">Özeti kopyala</button><a class="cta" href="tel:+905413843314">Rezervasyon için ara · 0541 384 33 14</a></section></main>
+<label id="together" hidden><input style="display:inline;width:20px;min-height:20px;vertical-align:middle" type="checkbox" id="join"> Mümkünse masaları yan yana istiyorum.</label><button class="cta" id="next">Devam et</button></section>
+<section hidden id="food"><h3>Ön sipariş</h3><p class="note">Dilerseniz bu adımı atlayabilirsiniz. Ödeme restoranda yapılır.</p>
+<input type="search" id="find" placeholder="Ürün ara" aria-label="Ürün ara"><div class="categories" id="cats"></div><div id="products"></div><div class="bottom"><button class="cta" id="finish">Özete geç</button></div></section>
+<section hidden id="summary"><h3>Rezervasyon tercihleriniz</h3><p id="review" aria-live="polite"></p><form id="request"><label>Ad soyad<input id="guest" maxlength="90" required autocomplete="name"></label><label>Telefon<input id="phone" type="tel" placeholder="05xx xxx xx xx" autocomplete="tel" required></label><p class="note">Nohut Falafel, iletişim bilgilerinizi ve seçimlerinizi rezervasyon talebinizi değerlendirmek ve size ulaşmak için kullanır. Talep Supabase altyapısında işlenir. Bilgi, düzeltme veya silme talebi için 0541 384 33 14 üzerinden iletişime geçin.</p><p>Bu adımda ödeme alınmaz. Restoran onayı olmadan masa ayrılmaz.</p><button class="cta" id="send">Rezervasyon talebi gönder</button></form>
+<button id="copy">Özeti kopyala</button></section><p id="feedback" role="alert"></p>
+<section id="result" hidden><h2 id="state"></h2><p id="info"></p><p>Durumu takip etmek için bu özel bağlantıyı saklayın. Değişiklik veya iptal için bizi arayın.</p><button id="check">Durumu yenile</button> <a href="/reservasyon/">Yeni talep</a></section></main>
 <script>
-const by=id=>document.getElementById(id), chosen=new Set(), foods=["Vegan Dürüm","Falafel Dürüm","Patates Dürüm","Nohut Özel Dürüm","Patatesli Patlıcanlı Falafel Dürüm","Patatesli Falafel Dürüm","Falafel Porsiyon","Vegan Özel Tabağı","Nohut Özel Tabağı","Beyrut Tabağı","Bakla Tabağı","Yoğurtlu Bakla Tabağı","Tereyağlı Fatte","Patlıcanlı Fatte","Tereyağında Kuruyemişli Fatte","Kavurmalı Fatte","Sade Humus","Kuruyemişli Humus","Pancarlı Humus","Mütebbel","Babagannuş","Muhammara","Karışık Meze Tabağı","1 Adet Falafel","İçli Köfte (1 Adet)","Kibbe (3 Adet)","Kıymalı Sembusek (4 Adet)","Ispanaklı Sembusek (4 Adet)","Peynirli Sembusek (4 Adet)","Sarma (6 Adet)","Patates Kızartması","Patlıcan Kızartması","Falafel Salatası","Tabbule","Fettuş","Layali Lübnan","Şambali Tatlısı","Tahinli Muhallebi","Büyük Ayran","Küçük Ayran","Niğde Gazozu","Çamlıca Gazoz","Beypazarı Maden Suyu","Beypazarı Mandalina Aromalı Maden Suyu","Şişe Cola Turka","Kutu Cola Turka","Doğanay Acılı Şalgam","Doğanay Acısız Şalgam","Didi Limon Aromalı Soğuk Çay","Didi Çilek Aromalı Soğuk Çay","Didi Şeftali Aromalı Soğuk Çay","Sarıyer Portakal Aromalı Gazoz","Sarıyer Mandalina Aromalı Gazoz","Su","Çay"], photos={"Kavurmalı Fatte":"assets/platter-cutouts/kavurmali-fatte-20261027.webp","Nohut Özel Tabağı":"assets/platter-cutouts/nohut-1-kibbe-2-sembusek-20261029.webp","Şambali Tatlısı":"assets/dessert-cutouts/sambali-one-almond.webp","Tahinli Muhallebi":"assets/dessert-cutouts/tahinli-muhallebi.webp","Layali Lübnan":"assets/dessert-cutouts/lubnan-geceleri-top.webp","1 Adet Falafel":"assets/side-cutouts/falafel-1-adet-20261114.webp","Kıymalı Sembusek (4 Adet)":"assets/side-cutouts/sides.webp","Nohut Özel Dürüm":"assets/wrap-cutouts/wraps-transparent.webp","Falafel Dürüm":"assets/wrap-cutouts/wraps-transparent.webp","Patatesli Patlıcanlı Falafel Dürüm":"assets/wrap-cutouts/wraps-transparent.webp","Tereyağlı Fatte":"assets/platter-cutouts/fatte-pair-20261028.webp","Patates Dürüm":"assets/wrap-cutouts/wraps-transparent.webp","Vegan Özel Tabağı":"assets/platter-cutouts/vegan-2-sembusek-20261029.webp","Beyrut Tabağı":"assets/platter-cutouts/beyrut-2-kiymali-sembusek.webp","Kuruyemişli Humus":"assets/meze-cutouts/kuruyemisli-humus.webp","Peynirli Sembusek (4 Adet)":"assets/side-cutouts/cheese-sembusek.webp","Falafel Porsiyon":"assets/platter-cutouts/falafel-porsiyon.webp","Bakla Tabağı":"assets/platter-cutouts/bakla-no-yogurt-20261029.webp","Yoğurtlu Bakla Tabağı":"assets/platter-cutouts/bakla.webp","Patlıcanlı Fatte":"assets/platter-cutouts/fatte-selected-three-20261028.webp","Tereyağında Kuruyemişli Fatte":"assets/platter-cutouts/fatte-pair-20261028.webp","Patatesli Falafel Dürüm":"assets/wrap-cutouts/wraps-transparent.webp","Ispanaklı Sembusek (4 Adet)":"assets/side-cutouts/sides.webp","Patates Kızartması":"assets/side-cutouts/sides.webp","Sade Humus":"assets/meze-cutouts/sade-humus-top.webp","Babagannuş":"assets/meze-cutouts/babagannus-updated.webp","Mütebbel":"assets/meze-cutouts/mutebbel.webp","Pancarlı Humus":"assets/meze-cutouts/pancarli-humus.webp","Muhammara":"assets/meze-cutouts/muhammara.webp","Tabbule":"assets/salad-cutouts/salads.webp","Fettuş":"assets/salad-cutouts/salads.webp","Falafel Salatası":"assets/salad-cutouts/salads.webp","Doğanay Acılı Şalgam":"assets/drinks/doganay-spicy.webp","Doğanay Acısız Şalgam":"assets/drinks/doganay-mild.webp","Küçük Ayran":"assets/drinks/eker-small.webp"};
+const by=id=>document.getElementById(id), chosen=new Set(), foods=[{"cat":"wrap","name":"Vegan Dürüm","price":140,"image":"assets/wrap-cutouts/vegan-transparent.webp"},{"cat":"wrap","name":"Falafel Dürüm","price":140,"image":"assets/wrap-cutouts/wraps-transparent.webp"},{"cat":"wrap","name":"Patates Dürüm","price":135,"image":"assets/wrap-cutouts/wraps-transparent.webp"},{"cat":"wrap","name":"Nohut Özel Dürüm","price":185,"image":"assets/wrap-cutouts/wraps-transparent.webp"},{"cat":"wrap","name":"Patatesli Patlıcanlı Falafel Dürüm","price":195,"image":"assets/wrap-cutouts/wraps-transparent.webp"},{"cat":"wrap","name":"Patatesli Falafel Dürüm","price":185,"image":"assets/wrap-cutouts/wraps-transparent.webp"},{"cat":"plate","name":"Falafel Porsiyon","price":200,"image":"assets/platter-cutouts/falafel-porsiyon.webp"},{"cat":"plate","name":"Vegan Özel Tabağı","price":320,"image":"assets/platter-cutouts/vegan-2-sembusek-20261029.webp"},{"cat":"plate","name":"Nohut Özel Tabağı","price":350,"image":"assets/platter-cutouts/nohut-1-kibbe-2-sembusek-20261029.webp"},{"cat":"plate","name":"Beyrut Tabağı","price":300,"image":"assets/platter-cutouts/beyrut-2-kiymali-sembusek.webp"},{"cat":"plate","name":"Bakla Tabağı","price":160,"image":"assets/platter-cutouts/bakla-no-yogurt-20261029.webp"},{"cat":"plate","name":"Yoğurtlu Bakla Tabağı","price":180,"image":"assets/platter-cutouts/bakla.webp"},{"cat":"fatte","name":"Tereyağlı Fatte","price":250,"image":"assets/platter-cutouts/fatte-pair-20261028.webp"},{"cat":"fatte","name":"Patlıcanlı Fatte","price":260,"image":"assets/platter-cutouts/fatte-selected-three-20261028.webp"},{"cat":"fatte","name":"Tereyağında Kuruyemişli Fatte","price":280,"image":"assets/platter-cutouts/fatte-pair-20261028.webp"},{"cat":"fatte","name":"Kavurmalı Fatte","price":330,"image":"assets/platter-cutouts/kavurmali-fatte-20261027.webp"},{"cat":"meze","name":"Sade Humus","price":160,"image":"assets/meze-cutouts/sade-humus-top.webp"},{"cat":"meze","name":"Kuruyemişli Humus","price":250,"image":"assets/meze-cutouts/kuruyemisli-humus.webp"},{"cat":"meze","name":"Pancarlı Humus","price":180,"image":"assets/meze-cutouts/pancarli-humus.webp"},{"cat":"meze","name":"Mütebbel","price":160,"image":"assets/meze-cutouts/mutebbel.webp"},{"cat":"meze","name":"Babagannuş","price":170,"image":"assets/meze-cutouts/babagannus-updated.webp"},{"cat":"meze","name":"Muhammara","price":160,"image":"assets/meze-cutouts/muhammara.webp"},{"cat":"meze","name":"Karışık Meze Tabağı","price":200,"image":"assets/meze-cutouts/karisik-meze-tabagi-20261114.webp"},{"cat":"side","name":"1 Adet Falafel","price":15,"image":"assets/side-cutouts/falafel-1-adet-20261114.webp"},{"cat":"side","name":"İçli Köfte (1 Adet)","price":110,"image":""},{"cat":"side","name":"Kibbe (3 Adet)","price":330,"image":"assets/products/kibbe-6003492c.jpg"},{"cat":"side","name":"Kıymalı Sembusek (4 Adet)","price":250,"image":"assets/side-cutouts/sides.webp"},{"cat":"side","name":"Ispanaklı Sembusek (4 Adet)","price":180,"image":"assets/side-cutouts/sides.webp"},{"cat":"side","name":"Peynirli Sembusek (4 Adet)","price":190,"image":"assets/side-cutouts/cheese-sembusek.webp"},{"cat":"side","name":"Sarma (6 Adet)","price":180,"image":"assets/products/tgo-9295403_1738157981309.jpg"},{"cat":"side","name":"Patates Kızartması","price":150,"image":"assets/side-cutouts/sides.webp"},{"cat":"side","name":"Patlıcan Kızartması","price":150,"image":""},{"cat":"salad","name":"Falafel Salatası","price":200,"image":"assets/salad-cutouts/salads.webp"},{"cat":"salad","name":"Tabbule","price":165,"image":"assets/salad-cutouts/salads.webp"},{"cat":"salad","name":"Fettuş","price":185,"image":"assets/salad-cutouts/salads.webp"},{"cat":"dessert","name":"Layali Lübnan","price":150,"image":"assets/dessert-cutouts/lubnan-geceleri-poster-bowl.webp"},{"cat":"dessert","name":"Şambali Tatlısı","price":70,"image":"assets/dessert-cutouts/sambali-one-almond.webp"},{"cat":"dessert","name":"Tahinli Muhallebi","price":90,"image":"assets/dessert-cutouts/tahinli-muhallebi.webp"},{"cat":"drink","name":"Büyük Ayran","price":40,"image":"assets/drinks/eker-large.png"},{"cat":"drink","name":"Küçük Ayran","price":25,"image":"assets/drinks/eker-small.webp"},{"cat":"drink","name":"Niğde Gazozu","price":45,"image":"assets/drinks/nigde.jpg"},{"cat":"drink","name":"Çamlıca Gazoz","price":45,"image":"assets/drinks/camlica.jpg"},{"cat":"drink","name":"Beypazarı Maden Suyu","price":35,"image":"assets/drinks/beypazari-plain.png"},{"cat":"drink","name":"Beypazarı Mandalina Aromalı Maden Suyu","price":35,"image":"assets/drinks/beypazari-mandarin.png"},{"cat":"drink","name":"Şişe Cola Turka","price":35,"image":"assets/drinks/cola-bottle.jpg"},{"cat":"drink","name":"Kutu Cola Turka","price":45,"image":"assets/drinks/cola-can.jpg"},{"cat":"drink","name":"Doğanay Acılı Şalgam","price":40,"image":"assets/drinks/doganay-spicy.webp"},{"cat":"drink","name":"Doğanay Acısız Şalgam","price":40,"image":"assets/drinks/doganay-mild.webp"},{"cat":"drink","name":"Didi Limon Aromalı Soğuk Çay","price":45,"image":"assets/drinks/didi-lemon.jpg"},{"cat":"drink","name":"Didi Çilek Aromalı Soğuk Çay","price":45,"image":"assets/drinks/didi-strawberry.jpg"},{"cat":"drink","name":"Didi Şeftali Aromalı Soğuk Çay","price":45,"image":"assets/drinks/didi-peach.jpg"},{"cat":"drink","name":"Sarıyer Portakal Aromalı Gazoz","price":45,"image":"assets/drinks/sariyer-orange.jpg"},{"cat":"drink","name":"Sarıyer Mandalina Aromalı Gazoz","price":45,"image":"assets/drinks/sariyer-mandarin.jpg"},{"cat":"drink","name":"Su","price":15,"image":"assets/drinks/water.jpg"},{"cat":"drink","name":"Çay","price":15,"image":"assets/drinks/tea.webp"}];
 const timeTR=()=>new Date(Date.now()+10800000).toISOString(),today=timeTR().slice(0,10);
 const day=by('day'),hour=by('hour'),party=by('party');
 day.min=today;day.value=today;
@@ -39,8 +64,18 @@ function update(){
  const invalid=!day.value||day.value+'T'+hour.value<=timeTR().slice(0,16)||!party.value||!party.validity.valid;
  const closed=day.valueAsDate?.getUTCDay()===1;
  by('warning').textContent=closed?'Pazartesi kapalıyız. Başka bir gün seçin.':invalid?'Gelecek bir saat ve geçerli kişi sayısı seçin.':'';
- by('copy').disabled=invalid||closed;
- by('review').textContent=[invalid||closed?'Tarih ve kişi sayısını kontrol edin.':day.value.split('-').reverse().join('.')+' · '+hour.value+' · '+party.value+' kişi',v+(by('join').checked?' · Yan yana rica ediyoruz.':''),...rows.filter(r=>r.q.valueAsNumber>0).map(r=>r.q.value+' × '+r.n)].join('\n')
+ by('next').disabled=by('copy').disabled=invalid||closed;
+ const total=rows.reduce((a,r)=>a+r.qty*r.price,0);
+ by('finish').textContent=total?'Özete geç · '+total+' TL':'Ön sipariş vermeden devam et';
+ const pair=[...chosen].sort().join('');
+ const preview=by('join').checked&&['12','34'].includes(pair);
+ by('room').classList.toggle('preview',preview);
+ for(const [i,b] of [...by('room').querySelectorAll('button')].entries()){
+  if(!b.dataset.orig)b.dataset.orig=b.style.cssText;
+  b.style.cssText=b.dataset.orig;
+  if(preview&&chosen.has(i+1))Object.assign(b.style,{left:(pair==='12'?(i===1?40:62):(i===2?24:59))+'%',top:pair==='12'?'13%':'54%',width:pair==='12'?'22%':'35%',height:pair==='12'?'16%':'21%'})
+ }
+ by('review').textContent=[invalid||closed?'Tarih ve kişi sayısını kontrol edin.':day.value.split('-').reverse().join('.')+' · '+hour.value+' · '+party.value+' kişi',v+(by('join').checked?' · Yan yana rica ediyoruz.':''),...rows.filter(r=>r.qty).map(r=>r.qty+' × '+r.name+' · '+(r.price*r.qty)+' TL'),total?'Tahmini toplam '+total+' TL · Fiyatlar telefonda teyit edilir.':''].join('\n')
 }
 for(const [i,[x,y,w,h]] of [[.456,.13,.143,.135],[.255,.165,.13,.113],[.265,.424,.343,.174],[.261,.71,.346,.178],[.032,.676,.076,.148]].entries()){
  const b=document.createElement('button'),n=i+1;
@@ -51,13 +86,85 @@ for(const [i,[x,y,w,h]] of [[.456,.13,.143,.135],[.255,.165,.13,.113],[.265,.424
  by('room').append(b)
 }
 by('clear').onclick=()=>{chosen.clear();by('room').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));update()};
-for(const n of foods){
- const label=document.createElement('label'),q=document.createElement('input');label.className='dish';
- if(photos[n]){const img=new Image();img.src='/qr-menu/'+photos[n];img.loading='lazy';img.alt='';label.append(img)}
- Object.assign(q,{type:'number',min:0,max:99,value:0});q.onchange=()=>{q.value=Math.min(99,Math.max(0,Math.floor(+q.value||0)));update()};
- label.append(n,q);by('products').append(label);rows.push({n,q,label})
+let category='plate';
+function filter(){
+ const term=by('find').value.trim().toLocaleLowerCase('tr');
+ for(const r of rows)r.label.hidden=term?!r.name.toLocaleLowerCase('tr').includes(term):category!=='all'&&category!==r.cat;
+ for(const b of by('cats').children)b.setAttribute('aria-pressed',term?b.value==='all':b.value===category)
 }
-by('find').oninput=e=>rows.forEach(r=>r.label.hidden=!r.n.toLocaleLowerCase('tr').includes(e.target.value.toLocaleLowerCase('tr')));
+for(const [k,v] of Object.entries({plate:'Porsiyonlar',wrap:'Dürümler',fatte:'Fatte',meze:'Mezeler',side:'Diğer',salad:'Salatalar',dessert:'Tatlı',drink:'İçecekler',all:'Tümü'})){
+ const b=document.createElement('button');b.value=k;b.textContent=v;b.onclick=()=>{by('find').value='';category=k;filter()};by('cats').append(b)
+}
+for(const item of foods){
+ const label=document.createElement('div'),img=new Image(),title=document.createElement('div'),adjust=document.createElement('div'),q=document.createElement('output');
+ label.className='dish';adjust.className='adjust';img.alt='';img.loading='lazy';
+ img.src='/qr-menu/'+(item.image&&!/(sides|salads|wraps-transparent)\.webp/.test(item.image)?item.image:'assets/nohut-logo.webp');
+ img.onerror=()=>{img.onerror=null;img.src='/qr-menu/assets/nohut-logo.webp'};
+ const name=document.createElement('strong'),price=document.createElement('b');name.textContent=item.name;price.textContent=item.price+' TL';title.append(name,price);
+ const row={...item,label,qty:0};rows.push(row);q.textContent='0';
+ for(const sign of [-1,1]){
+ const b=document.createElement('button');b.textContent=sign<0?'−':'+';b.setAttribute('aria-label',item.name+(sign<0?' azalt':' ekle'));
+ b.onclick=()=>{row.qty=Math.max(0,Math.min(99,row.qty+sign));q.textContent=row.qty;update()};
+ if(sign>0)adjust.append(q);adjust.append(b)
+ }
+ label.append(img,title,adjust);by('products').append(label)
+}
+by('find').oninput=filter;filter();
+const tabs=[...document.querySelectorAll('.steps button')];
+function step(i){
+ update();if(i&&by('next').disabled)i=0;
+ ['choose','food','summary'].forEach((id,j)=>{by(id).hidden=i!==j;tabs[j].removeAttribute('aria-current');if(i===j)tabs[j].setAttribute('aria-current','step')});
+ by('booking').scrollIntoView({block:'start'})
+}
+tabs.forEach((b,i)=>b.onclick=()=>step(i));tabs[0].setAttribute('aria-current','step');
+by('next').onclick=()=>step(1);by('finish').onclick=()=>step(2);
 by('copy').onclick=async()=>{try{await navigator.clipboard.writeText(by('review').textContent);by('copy').textContent='Kopyalandı';setTimeout(()=>by('copy').textContent='Özeti kopyala',1800)}catch{const range=document.createRange();range.selectNodeContents(by('review'));getSelection().removeAllRanges();getSelection().addRange(range)}};
-document.addEventListener('input',update);update()
+document.addEventListener('input',update);update();
+const endpoint='https://bccwdutmrkptupiwbnwf.supabase.co/functions/v1/reservation-inbox';
+let token=location.hash.slice(1),seq=0,waiting=false;
+async function api(data){
+ const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+ const body=await res.json();
+ if(!res.ok)throw Error(({conflict:'Masa doldu. Başka bir masa seçin.',limit:'Talep sınırına ulaşıldı. Lütfen restoranı arayın.',slot:'Tarih ve saati kontrol edin.',invalid:'Bilgileri kontrol edin veya bizi arayın.'})[body.error]||'Talep doğrulanamadı. Lütfen bizi arayın.');
+ return body
+}
+function feedback(e){by('feedback').textContent=e.message||'Bağlantı kurulamadı.'}
+function slot(){return day.value+'T'+hour.value}
+async function checkSeats(){
+ const id=++seq;
+ if(by('next').disabled)return;
+ try{
+ const r=await api({action:'availability',slot:slot()});
+ if(id!==seq)return;
+ by('room').querySelectorAll('button').forEach((b,i)=>{
+ b.disabled=r.busy.includes(i+1);if(b.disabled){chosen.delete(i+1);b.setAttribute('aria-pressed','false')}
+ });
+ update()
+ }catch{by('warning').textContent='Masa bilgisi alınamadı. Telefonla kontrol edebilirsiniz.'}
+}
+for(const field of [day,hour])field.onchange=()=>{update();checkSeats()};
+function show(r){
+ by('feedback').textContent='';
+ document.querySelector('.steps').hidden=true;
+ for(const key of ['choose','food','summary'])by(key).hidden=true;
+ by('result').hidden=false;
+ by('state').textContent=({pending:'Talebiniz alındı · Onay bekleniyor',confirmed:'Rezervasyon onaylandı',declined:'Talep kabul edilmedi',cancelled:'Rezervasyon iptal edildi'})[r.state];
+ by('info').textContent=r.reference+' · '+new Date(r.slot).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul'})+' · '+r.party+' kişi · Masa '+r.tables.join(' + ');
+ by('result').scrollIntoView()
+}
+by('request').onsubmit=async e=>{
+ e.preventDefault();if(waiting)return;update();
+ if(!chosen.size||by('next').disabled){step(0);by('warning').textContent='Lütfen tarih, saat ve masa seçin.';return}
+ let phone=by('phone').value.replace(/[() -]/g,'');
+ if(/^0?5\d{9}$/.test(phone))phone='+90'+phone.slice(-10);
+ if(!/^\+[1-9]\d{7,14}$/.test(phone)||by('guest').value.trim().split(/\s+/).length<2){feedback(Error('Ad, soyad ve geçerli telefon numarası girin.'));return}
+ token ||= Array.from(crypto.getRandomValues(new Uint8Array(32)),n=>n.toString(16).padStart(2,'0')).join('');
+ waiting=true;by('send').disabled=true;
+ try{
+ const r=await api({action:'create',slot:slot(),tables:[...chosen],party:+party.value,name:by('guest').value.trim(),phone,join:by('join').checked,food:rows.filter(r=>r.qty).map(({name,qty})=>({name,qty})),token});
+ history.replaceState(null,'','#'+token);show(r)
+ }catch(err){feedback(err);checkSeats()}finally{waiting=false;by('send').disabled=false}
+};
+by('check').onclick=()=>api({action:'status',token}).then(show).catch(feedback);
+if(/^[0-9a-f]{64}$/.test(token))by('check').onclick();else{token='';checkSeats()}
 </script></body></html>

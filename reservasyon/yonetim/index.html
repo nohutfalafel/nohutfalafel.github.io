@@ -1,0 +1,47 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Nohut · Rezervasyon Yönetimi</title>
+<link rel="stylesheet" href="/qr-menu/fonts.css">
+<style>body{background:#f6f2e7;color:#123e30;margin:20px auto;padding:0 16px;max-width:840px;font:18px 'Barlow Semi Condensed',sans-serif}h1,h2{font:26px 'Bree Serif',serif}section,form{padding:20px;background:#fffdf7;border-radius:18px;margin-bottom:15px}button,input{font:inherit;box-sizing:border-box;border:1px solid #ddd6c2;padding:12px;border-radius:12px;background:white;color:inherit;max-width:100%;margin:5px}button{background:#123e30;color:white;cursor:pointer}input{width:min(95%,340px)}p{white-space:pre-line;overflow-wrap:anywhere}#error{color:#9d311b}</style>
+<h1>Rezervasyon yönetimi</h1><form id="login"><h2>Yönetici girişi</h2><input id="email" type="email" autocomplete="username" required placeholder="E-posta"><input id="pass" required type="password" placeholder="Parola" autocomplete="current-password"><input id="code" required placeholder="Doğrulama kodu" inputmode="numeric" pattern="[0-9]{6}" autocomplete="one-time-code"><button>Giriş yap</button></form>
+<p role="alert" id="error"></p><div id="desk" hidden><button id="refresh">Yenile</button><button id="logout">Çıkış</button><p>Onaylamadan önce Windows POS’ta masaları kontrol edin, müşteriyi arayın ve kaydı oluşturun. Aşağıdaki işlem satış oluşturmaz.</p><div id="cards"></div></div>
+<script>
+const base='https://bccwdutmrkptupiwbnwf.supabase.co',key='sb_publishable_ZktIKXB4QYBB1zpA_iej8Q_3mT-0B6M',el=id=>document.getElementById(id);
+let jwt='',timer;
+async function call(path,data,bearer){
+ const res=await fetch(base+path,{method:'POST',headers:{apikey:key,'Content-Type':'application/json',...(bearer?{Authorization:'Bearer '+bearer}:{})},body:JSON.stringify(data)});
+ if(!res.ok)throw Error(res.status===409?'Yetki, kayıt veya masa çakışması. Yenileyin.':'Giriş ve doğrulama bilgilerini kontrol edin.');
+ return res.status===204?{}:res.json()
+}
+const inbox=data=>call('/functions/v1/reservation-inbox',data,jwt);
+function fail(e){el('error').textContent=e.message}
+el('login').onsubmit=async e=>{
+ e.preventDefault();el('error').textContent='';
+ try{
+ const session=await call('/auth/v1/token?grant_type=password',{email:el('email').value.trim(),password:el('pass').value});
+ const f=session.user.factors?.find(x=>x.status==='verified'&&x.factor_type==='totp');
+ if(!f)throw Error('Doğrulanmış TOTP gerekli.');
+ const path='/auth/v1/factors/'+f.id;
+ const challenge=await call(path+'/challenge',{},session.access_token);
+ const verified=await call(path+'/verify',{challenge_id:challenge.id,code:el('code').value},session.access_token);
+ jwt=verified.access_token;
+ await refresh();el('login').hidden=true;el('desk').hidden=false;timer=setTimeout(()=>location.reload(),900000);
+ }catch(e){fail(e)}finally{el('pass').value='';el('code').value=''}
+};
+el('logout').onclick=async()=>{try{await call('/auth/v1/logout?scope=local',{},jwt)}finally{location.reload()}};
+el('refresh').onclick=()=>refresh().catch(fail);
+async function refresh(){
+ const rows=await inbox({action:'list'});el('error').textContent='';el('cards').replaceChildren();
+ if(!rows.length)el('cards').textContent='Rezervasyon talebi yok.';
+ for(const r of rows){
+ const box=document.createElement('section'),title=document.createElement('h2'),p=document.createElement('p'),phone=document.createElement('a');
+ title.textContent=r.id.slice(0,8).toUpperCase()+' · '+({confirmed:'Onaylandı',pending:'Onay bekliyor',cancelled:'İptal edildi',declined:'Reddedildi'})[r.state];
+ p.textContent=[new Date(r.starts_at).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul'}),r.full_name+' · '+r.party+' kişi · Masa '+r.seats.join(' + ')+(r.together?' · Yan yana':''),...r.food.map(x=>x.qty+' × '+x.name),r.pos_reference||''].join('\n');
+ phone.href='tel:'+r.phone;phone.textContent=r.phone;box.append(title,p,phone);
+ for(const action of r.state==='pending'?['confirmed','declined']:r.state==='confirmed'?['cancelled']:[]){
+ const b=document.createElement('button');b.textContent={confirmed:'Telefon ile onayla',declined:'Reddet',cancelled:'İptal et'}[action];
+ b.onclick=async()=>{let reference;if(action==='confirmed'){reference=prompt('Telefonla onay aldıysanız Windows kayıt referansını girin.');if(!reference?.trim())return}
+ if(!confirm(title.textContent+' · '+b.textContent+'?'))return;
+ try{await inbox({action,id:r.id,reference});await refresh()}catch(e){fail(e)}};
+ box.append(b)}
+ el('cards').append(box)
+ }}
+</script></html>
